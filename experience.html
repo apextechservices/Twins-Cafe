@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>The Twins Experience | Twins توينز</title>
+  <meta name="description" content="Nile sunsets, lantern-lit gardens, music nights and trays of golden zalabia. Photos from Twins توينز branches in Egypt and Sudan.">
+  <meta name="theme-color" content="#7A1E1E">
+  <script>
+    (function () {
+      var d = document.documentElement, l;
+      try { l = localStorage.getItem('twins.lang'); } catch (e) {}
+      if (!l) l = (navigator.language || 'en').toLowerCase().indexOf('ar') === 0 ? 'ar' : 'en';
+      d.classList.add('js');
+      if (l === 'ar') { d.lang = 'ar'; d.dir = 'rtl'; d.classList.add('i18n-pending'); setTimeout(function () { d.classList.remove('i18n-pending'); }, 2500); }
+    })();
+  </script>
+  <link rel="icon" type="image/png" href="assets/brand/logo-mark.png">
+  <meta property="og:title" content="The Twins Experience">
+  <meta property="og:image" content="assets/img/gallery/branch-night.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Manrope:wght@400;500;600;700&family=El+Messiri:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="page-exp">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+      <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+      <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+      <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></symbol>
+      <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3l1.9 5.6L19.5 10l-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.4Z"/><path d="M19 17v4M17 19h4"/></symbol>
+      <symbol id="i-expand" viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+      <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+      <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></symbol>
+      <symbol id="i-facebook" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3Z"/></symbol>
+    </defs>
+  </svg>
+
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
+
+  <header class="nav" id="nav">
+    <div class="nav__inner container">
+      <a class="nav__brand" href="index.html" aria-label="Twins — home">
+        <span class="nav__badge"><img src="assets/brand/logo-mark.png" width="498" height="355" alt=""></span>
+        <span class="nav__word"><span class="en-only">TWINS</span><span class="ar-only">توينز</span></span>
+      </a>
+      <nav class="nav__links" aria-label="Primary">
+        <a href="index.html#menu" data-i18n="nav.menu">Menu</a>
+        <a href="index.html#maqannan" data-i18n="nav.story">Our tea</a>
+        <a href="index.html#branches" data-i18n="nav.branches">Branches</a>
+        <a href="index.html#story" data-i18n="nav.about">Our story</a>
+        <a href="experience.html" class="nav__exp" aria-current="page"><svg class="ic" aria-hidden="true"><use href="#i-sparkle"/></svg><span data-i18n="nav.experience">The Twins Experience</span></a>
+      </nav>
+      <div class="nav__actions">
+        <button class="lang" id="langToggle" type="button" aria-label="Switch language to Arabic">
+          <span class="lang__opt" data-l="en">EN</span><span class="lang__sep" aria-hidden="true">/</span><span class="lang__opt" data-l="ar">ع</span>
+        </button>
+        <a class="btn btn--gold btn--sm nav__cta" href="index.html#menu" data-i18n="cta.order">Order now</a>
+        <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="drawer" data-i18n-aria="nav.open">
+          <svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="drawer" id="drawer" hidden>
+    <div class="drawer__scrim" data-close-drawer></div>
+    <div class="drawer__panel" role="dialog" aria-modal="true" aria-label="Menu">
+      <button class="icon-btn drawer__close" type="button" data-close-drawer aria-label="Close menu" data-i18n-aria="nav.close"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
+      <nav class="drawer__links" aria-label="Mobile">
+        <a href="index.html"><span data-i18n="exp.home">Home</span></a>
+        <a href="index.html#menu"><span data-i18n="nav.menu">Menu</span></a>
+        <a href="index.html#branches"><span data-i18n="nav.branches">Branches</span></a>
+        <a href="index.html#reserve"><span data-i18n="nav.reserve">Reserve</span></a>
+        <a href="index.html#catering"><span data-i18n="nav.catering">Catering</span></a>
+        <a href="experience.html" class="drawer__exp" aria-current="page"><span data-i18n="nav.experience">The Twins Experience</span><svg class="ic" aria-hidden="true"><use href="#i-sparkle"/></svg></a>
+      </nav>
+      <div class="drawer__foot">
+        <a class="btn btn--gold btn--block" href="index.html#menu" data-i18n="cta.order">Order now</a>
+      </div>
+    </div>
+  </div>
+
+  <main id="main">
+    <!-- Hero with a slow "river" of photos -->
+    <section class="exp-hero">
+      <div class="exp-hero__glow" aria-hidden="true"></div>
+      <div class="container exp-hero__inner">
+        <div class="exp-hero__copy">
+          <p class="eyebrow" data-anim="fade-up"><span class="dot" aria-hidden="true"></span><span data-i18n="exp.eyebrow">Gallery · @twins.cafe.sd</span></p>
+          <h1 class="exp-title" data-i18n-html="exp.title">The Twins <em>Experience</em></h1>
+          <p class="exp-hero__lead" data-anim="fade-up" data-delay="2" data-i18n="exp.lead">Nile sunsets, lantern-lit gardens, music nights and trays of golden zalabia.</p>
+          <div class="exp-hero__row" data-anim="fade-up" data-delay="3">
+            <a class="btn btn--gold magnetic" href="#photos"><span data-i18n="exp.scroll">Scroll to the photos</span><svg class="ic" aria-hidden="true"><use href="#i-down"/></svg></a>
+            <p class="exp-hero__count"><strong id="expTotal">16</strong> <span data-i18n="exp.photos">photos</span></p>
+          </div>
+        </div>
+        <div class="river" id="river" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <!-- Filterable masonry -->
+    <section class="section exp-gallery" id="photos" aria-labelledby="photosTitle">
+      <div class="container">
+        <h2 class="sr-only" id="photosTitle" data-i18n="nav.experience">The Twins Experience</h2>
+        <div class="sm-tabs-wrap" data-anim="fade-up">
+          <div class="sm-tabs exp-filters" id="expFilters" role="tablist" aria-label="Filter photos" data-i18n-aria="exp.filter">
+            <span class="sm-ind" aria-hidden="true"></span>
+            <button class="sm-tab" type="button" role="tab" data-f="all" aria-selected="true" data-i18n="exp.all">All</button>
+            <button class="sm-tab" type="button" role="tab" data-f="food" aria-selected="false" tabindex="-1" data-i18n="exp.food">Zalabia &amp; food</button>
+            <button class="sm-tab" type="button" role="tab" data-f="places" aria-selected="false" tabindex="-1" data-i18n="exp.places">Our places</button>
+            <button class="sm-tab" type="button" role="tab" data-f="nights" aria-selected="false" tabindex="-1" data-i18n="exp.nights">Nights</button>
+          </div>
+        </div>
+        <div class="xgrid" id="expGrid"></div>
+        <div class="exp-follow" data-anim="fade-up">
+          <a class="btn btn--line btn--sm" data-href="instagram" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-instagram"/></svg><span data-i18n="gal.ig">Instagram</span></a>
+          <a class="btn btn--line btn--sm" data-href="facebook" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-facebook"/></svg><span data-i18n="gal.fb">Facebook</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Call to action -->
+    <section class="exp-cta">
+      <div class="container exp-cta__inner">
+        <img class="exp-cta__logo float" src="assets/brand/logo.png" width="507" height="585" alt="" loading="lazy">
+        <h2 class="section__title" data-anim="fade-up" data-i18n-html="exp.ctaT">Come see it <em>for yourself</em></h2>
+        <p data-anim="fade-up" data-i18n="exp.ctaL">Find the branch nearest you, or reserve a table and we will have the tea ready.</p>
+        <div class="exp-cta__btns" data-anim="fade-up">
+          <a class="btn btn--maroon" href="index.html#branches"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg><span data-i18n="exp.ctaBranch">Find a branch</span></a>
+          <a class="btn btn--outline-maroon" href="index.html#reserve"><svg class="ic" aria-hidden="true"><use href="#i-calendar"/></svg><span data-i18n="exp.ctaReserve">Reserve a table</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer footer--slim">
+    <div class="container footer__base">
+      <p>© <span id="year">2026</span> Twins توينز. <span data-i18n="foot.rights">All rights reserved.</span></p>
+      <div class="socials">
+        <a class="icon-btn" data-href="instagram" target="_blank" rel="noopener" aria-label="Instagram"><svg class="ic" aria-hidden="true"><use href="#i-instagram"/></svg></a>
+        <a class="icon-btn" data-href="facebook" target="_blank" rel="noopener" aria-label="Facebook"><svg class="ic" aria-hidden="true"><use href="#i-facebook"/></svg></a>
+      </div>
+    </div>
+  </footer>
+
+  <dialog class="lightbox" id="lightbox" aria-label="Photo viewer">
+    <button class="icon-btn lightbox__close" type="button" id="lbClose" aria-label="Close" data-i18n-aria="close"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
+    <button class="icon-btn lightbox__nav lightbox__prev" type="button" id="lbPrev" aria-label="Previous photo" data-i18n-aria="lb.prev"><svg class="ic flip-rtl" aria-hidden="true"><use href="#i-left"/></svg></button>
+    <figure class="lightbox__fig"><img id="lbImg" alt=""><figcaption><span id="lbCap"></span><span class="lightbox__count" id="lbCount"></span></figcaption></figure>
+    <button class="icon-btn lightbox__nav lightbox__next" type="button" id="lbNext" aria-label="Next photo" data-i18n-aria="lb.next"><svg class="ic flip-rtl" aria-hidden="true"><use href="#i-right"/></svg></button>
+  </dialog>
+
+  <script src="js/config.js" defer></script>
+  <script src="js/i18n.js" defer></script>
+  <script src="js/experience.js" defer></script>
+</body>
+</html>
