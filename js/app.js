@@ -331,38 +331,48 @@
       }
     });
 
-    // --- drag / swipe (pointer events: mouse, pen and touch) ---
+    // --- drag / swipe ---
+    // Touch screens use touch events: once a gesture is clearly sideways we lock it and stop
+    // the page from scrolling, so iOS/Android can't cancel the swipe halfway. Mouse and pen use pointer events.
     var drag = null, moved = false;
-    stage.addEventListener('pointerdown', function (e) {
+    function dStart(x, y, id) {
       moved = false;
-      if (e.button !== 0 || e.target.closest('.sc__add')) return;
-      drag = { x: e.clientX, y: e.clientY, start: sm.pos, t: performance.now(), lastX: e.clientX, lastT: performance.now(), v: 0, id: e.pointerId, live: false };
-    });
-    stage.addEventListener('pointermove', function (e) {
-      if (!drag || e.pointerId !== drag.id) return;
-      var dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+      var now = performance.now();
+      drag = { x: x, y: y, start: sm.pos, id: id, live: false, samples: [{ x: x, t: now }] };
+    }
+    // returns true while the gesture is a horizontal swipe
+    function dMove(x, y) {
+      if (!drag) return false;
+      var dx = x - drag.x, dy = y - drag.y;
       if (!drag.live) {
-        if (Math.abs(dx) < 6) return;
-        if (Math.abs(dy) > Math.abs(dx)) { drag = null; return; } // vertical scroll wins
+        if (Math.abs(dx) < 7 && Math.abs(dy) < 7) return false;
+        if (Math.abs(dy) > Math.abs(dx) * 1.15) { drag = null; return false; } // clearly vertical: let the page scroll
         drag.live = true; moved = true;
         stage.classList.add('is-dragging');
-        try { stage.setPointerCapture(e.pointerId); } catch (err) {}
       }
       var now = performance.now();
-      drag.v = (e.clientX - drag.lastX) / Math.max(1, now - drag.lastT);
-      drag.lastX = e.clientX; drag.lastT = now;
+      drag.samples.push({ x: x, t: now });
+      while (drag.samples.length > 2 && now - drag.samples[0].t > 90) drag.samples.shift();
       var p = drag.start - (dx / sm.spacing) * sm.dir, max = sm.items.length - 1;
       if (p < 0) p = p * 0.35; else if (p > max) p = max + (p - max) * 0.35; // rubber band at the ends
       smLayout(p);
-    });
-    function end(e) {
-      if (!drag || (e && e.pointerId !== drag.id)) return;
+      return true;
+    }
+    function dEnd() {
+      if (!drag) return;
       if (drag.live) {
         stage.classList.remove('is-dragging');
-        var v = Math.max(-1.2, Math.min(1.2, drag.v)); // px per ms, capped so a flick moves a few cards, not the whole list
+        // speed over the last ~90ms, so a quick flick always counts even if the finger stops at the end
+        var a = drag.samples[0], b = drag.samples[drag.samples.length - 1];
+        var v = (b.x - a.x) / Math.max(16, b.t - a.t);
+        v = Math.max(-1.2, Math.min(1.2, v)); // px per ms, capped so a flick moves a few cards, not the whole list
         var proj = sm.pos - (v * 160 / sm.spacing) * sm.dir;
         var target = Math.round(proj), from = Math.round(drag.start);
-        if (target === from && Math.abs(sm.pos - drag.start) > 0.18) target = from + (sm.pos > drag.start ? 1 : -1);
+        // a short drag (an eighth of a card) or a light flick is enough to move one card
+        if (target === from && (Math.abs(sm.pos - drag.start) > 0.12 || Math.abs(v) > 0.25)) {
+          var fwd = Math.abs(v) > 0.25 ? (v * sm.dir < 0) : (sm.pos > drag.start);
+          target = from + (fwd ? 1 : -1);
+        }
         var reach = Math.round(Math.abs(sm.pos - drag.start)) + 1;
         target = Math.max(from - reach, Math.min(from + reach, target));
         smGo(target);
@@ -371,9 +381,35 @@
       }
       drag = null;
     }
-    stage.addEventListener('pointerup', end);
-    stage.addEventListener('pointercancel', function (e) { if (drag && drag.live) { stage.classList.remove('is-dragging'); smGo(sm.idx); } drag = null; });
-    stage.addEventListener('lostpointercapture', end);
+
+    stage.addEventListener('touchstart', function (e) {
+      if (e.touches.length !== 1) { drag = null; return; }
+      dStart(e.touches[0].clientX, e.touches[0].clientY, 'touch');
+    }, { passive: true });
+    stage.addEventListener('touchmove', function (e) {
+      if (!drag || drag.id !== 'touch') return;
+      if (dMove(e.touches[0].clientX, e.touches[0].clientY) && e.cancelable) e.preventDefault();
+    }, { passive: false });
+    stage.addEventListener('touchend', function () { if (drag && drag.id === 'touch') dEnd(); });
+    stage.addEventListener('touchcancel', function () { if (drag && drag.id === 'touch') dEnd(); });
+
+    stage.addEventListener('pointerdown', function (e) {
+      if (e.pointerType === 'touch') return; // handled by the touch events above
+      moved = false;
+      if (e.button !== 0 || e.target.closest('.sc__add')) return;
+      dStart(e.clientX, e.clientY, e.pointerId);
+    });
+    stage.addEventListener('pointermove', function (e) {
+      if (!drag || e.pointerId !== drag.id) return;
+      var wasLive = drag.live;
+      if (dMove(e.clientX, e.clientY) && !wasLive) { try { stage.setPointerCapture(e.pointerId); } catch (err) {} }
+    });
+    function pEnd(e) { if (drag && e.pointerId === drag.id) dEnd(); }
+    stage.addEventListener('pointerup', pEnd);
+    stage.addEventListener('lostpointercapture', pEnd);
+    stage.addEventListener('pointercancel', function (e) { if (drag && e.pointerId === drag.id) { if (drag.live) { stage.classList.remove('is-dragging'); smGo(sm.idx); } drag = null; } });
+    // stop images from being picked up as a "drag image" mid-swipe
+    stage.addEventListener('dragstart', function (e) { e.preventDefault(); });
 
     // clicks: a drag never counts as a click; side cards come to the centre; the centre card opens the customizer
     stage.addEventListener('click', function (e) {
