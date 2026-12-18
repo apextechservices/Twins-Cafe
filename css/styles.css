@@ -955,3 +955,68 @@ html[lang="ar"] .drawer__label { letter-spacing: 0; font-size: .85rem; }
   .fx__p--rise { bottom: auto; top: var(--y); }
   .cup__sheen, .cup__halo { animation: none !important; }
 }
+/* =========================================================
+   MOBILE PROPORTIONS (phones): half-height hero, smaller swipe cards,
+   tighter sections so animations stay in scale with a 375-430px screen
+   ========================================================= */
+/* never let these peek out on in-app browsers (WhatsApp, Instagram) */
+.skip-link:not(:focus) { opacity: 0; pointer-events: none; }
+.cartbar { visibility: hidden; transition: transform 500ms var(--ease-spring), visibility 0s 500ms; }
+.cartbar.is-shown { visibility: visible; transition: transform 500ms var(--ease-spring), visibility 0s; }
+
+@media (max-width: 700px) {
+  /* hero: about half the screen */
+  .hero, body:has(.season:not([hidden])) .hero { min-height: 0; height: clamp(360px, 52svh, 460px); padding-top: calc(var(--nav-h) + 12px); }
+  .hero__eyebrow, .hero__lead { display: none; }
+  .hero__title, html[lang="ar"] .hero__title { font-size: clamp(2rem, 9.4vw, 2.7rem); margin-bottom: 0; }
+  .hero__ctas { margin-top: 16px; flex-wrap: nowrap; gap: 10px; }
+  .hero__ctas .btn { --bh: 44px; flex: 1 1 0; padding: 0 .9em; font-size: .88rem; }
+  .hero__bar { flex-wrap: nowrap; gap: 12px; margin-top: 18px; padding-block: 8px 12px; }
+  .hero__exp { flex: none; flex-basis: auto; order: 0; }
+  .hero__exp-label { padding: 6px 11px; font-size: .68rem; }
+  html[lang="ar"] .hero__exp-label { font-size: .8rem; }
+  .hero__cap { display: none; }
+  .hero__dots { flex: 1; justify-content: flex-end; gap: 4px; }
+  .hero__dot { flex: 1; width: auto; max-width: 30px; height: 36px; }
+
+  /* sections breathe less on a phone */
+  .section, .story, .maqannan { padding-block: 52px; }
+  .section__head { margin-bottom: 22px; }
+  .section__title { font-size: clamp(1.8rem, 8vw, 2.3rem); }
+  .eyebrow { margin-bottom: 12px; }
+
+  /* swipe menu: smaller cards, photo and type in proportion */
+  .swipe { --cw: min(258px, 68vw); --ch: 372px; }
+  .menu .section__head { margin-bottom: 16px; }
+  .sm-tab { min-height: 40px; padding: 0 16px; font-size: .9rem; }
+  .sm-stage { height: calc(var(--ch) + 30px); margin-top: 14px; }
+  .sc__in { padding: 18px 16px 16px; border-radius: 26px; }
+  .sc__media { width: 64%; margin-top: 2px; }
+  .sc__media::after { bottom: -10px; height: 14px; }
+  .sc__photo { border-width: 4px; }
+  .sc__tag { padding: 4px 9px; font-size: .6rem; }
+  .sc__cat { margin: 16px 0 2px; font-size: .64rem; }
+  .sc__name { font-size: 1.22rem; }
+  .sc__price { margin-top: 6px; font-size: .84rem; }
+  .sc__desc { margin-top: 4px; font-size: .8rem; line-height: 1.4; }
+  .sc__add { min-height: 40px; padding: 0 18px; font-size: .88rem; }
+  .sc__add .ic { width: 17px; height: 17px; }
+  .sm-foot { margin-top: 6px; }
+
+  /* signature tea glass */
+  .maqannan__visual { min-height: 280px; }
+  .tea-glass { width: min(220px, 56%); }
+
+  /* drink customizer: smaller stage, glass and particles */
+  .custom__media { min-height: 0; height: 210px; aspect-ratio: auto; }
+  .cup { width: 128px; }
+  .custom__media.has-cup > img.cu-photo { width: 64px; height: 64px; inset: auto 12px 12px auto; }
+  [dir="rtl"] .custom__media.has-cup > img.cu-photo { inset: auto auto 12px 12px; }
+  .fx__p { width: calc(var(--s) * .75); height: calc(var(--s) * .75); }
+  .custom__title { font-size: 1.6rem; }
+}
+@media (max-width: 380px) {
+  .swipe { --cw: min(240px, 70vw); --ch: 352px; }
+  .sc__desc { display: none; }
+  .hero__exp-label span { display: none; }
+}

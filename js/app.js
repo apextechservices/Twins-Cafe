@@ -1182,13 +1182,12 @@
     // the fill animation on the active dot ends -> next photo
     box.addEventListener('animationend', function (e) { if (e.target.parentNode.classList.contains('is-active')) heroGo(hero.cur + 1); });
     if (reduceMotion) root_.classList.add('is-static');
-    var btn = $('#heroPause');
-    btn.addEventListener('click', function () {
-      hero.paused = !hero.paused;
-      root_.classList.toggle('is-paused', hero.paused);
-      btn.setAttribute('aria-pressed', String(hero.paused));
-      btn.setAttribute('aria-label', t(hero.paused ? 'hero.play' : 'hero.pause'));
-    });
+    // no pause button: the slideshow rests while a mouse is over it or a key has focus inside it
+    function setPaused(p) { root_.classList.toggle('is-paused', p); }
+    root_.addEventListener('mouseenter', function (e) { if (finePointer) setPaused(true); });
+    root_.addEventListener('mouseleave', function () { setPaused(false); });
+    root_.addEventListener('focusin', function () { setPaused(true); });
+    root_.addEventListener('focusout', function (e) { if (!root_.contains(e.relatedTarget)) setPaused(false); });
     // stop working while the hero is off screen or the tab is hidden
     if ('IntersectionObserver' in window) new IntersectionObserver(function (en) { root_.classList.toggle('is-off', !en[0].isIntersecting); }).observe(root_);
     document.addEventListener('visibilitychange', function () { root_.classList.toggle('is-hidden', document.hidden); });
